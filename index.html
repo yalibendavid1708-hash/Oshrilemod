@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אושרי למוד</title>
+<meta name="claude:search" content="עמוד קמפיין בעברית בשם אושרי למוד, עם רקע ברקים אדום, קלף זהב תלת מימדי שאפשר לסובב ולוח המלצות.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap">
+<style>
+@font-face{font-family:Fredoka;font-weight:400 900;src:url(fredoka-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Fredoka;font-weight:400 900;src:url(fredoka-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#6b0610 0%,#2a0207 45%,#0d0002 100%) fixed #1a0104;min-height:100vh;overflow-x:hidden}
+#bolts{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<style>
+header,main{zoom:.86}
+header{padding:28px 16px 14px}
+body main .board .notes{height:auto;align-content:start;gap:16px}
+header img{display:block;margin:0 auto}
+ul.why{list-style:none;padding:0!important}
+ul.why li{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+ul.why li::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:url(igz.png) center/cover}
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden;cursor:pointer;background:linear-gradient(#ffffff38 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,#ffffff38 1px,transparent 1px) 50% 0/44px 100%,#030303}
+#intro img{width:min(44vw,190px);border-radius:50%;box-shadow:0 0 40px #ff1030;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+#intro p{font:900 clamp(56px,19vw,110px)/1.05 Rubik,sans-serif;text-align:center;text-shadow:0 6px 0 #000,0 0 14px #000}
+#intro b{display:block;opacity:0;animation:rise .45s cubic-bezier(.2,1.5,.4,1) forwards}
+#intro b:nth-child(1){animation-delay:.5s}#intro b:nth-child(2){animation-delay:1.1s}#intro b:nth-child(3){animation-delay:1.7s;color:#ec0f24}
+#flash{position:fixed;inset:0;z-index:60;background:#ff0a22;opacity:0;pointer-events:none}
+#flash.go{animation:flash .8s ease-out}
+@keyframes flash{30%{opacity:1}100%{opacity:0}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@keyframes rise{from{transform:translateY(70px) scale(.8)}to{opacity:1;transform:none}}
+</style>
+<div id="intro" role="button" tabindex="0" aria-label="כניסה לאתר">
+<img src="logo.jpg" alt="">
+<p><b>אושרי</b><b>למוד</b><b>עכשיו!</b></p>
+</div>
+<div id="flash" aria-hidden="true"></div>
+<canvas id="bolts" aria-hidden="true"></canvas>
+
+<style>
+header{text-align:center;padding:40px 16px 24px}
+header img{width:190px;height:190px;border-radius:50%;object-fit:cover;border:4px solid #ff2b3d;box-shadow:0 0 30px #ff1030,0 0 80px #a00018}
+.nick{direction:ltr;display:inline-block;font-family:Fredoka,Rubik,sans-serif;font-size:clamp(24px,5vw,36px);letter-spacing:2px;margin:18px 0 6px;padding:6px 26px;border-radius:40px;border:2px solid #ff4d5c;background:rgba(20,0,4,.7);box-shadow:0 0 18px #ff1030,inset 0 0 14px rgba(255,0,40,.5)}
+h1{display:block;width:fit-content;max-width:100%;margin:0 auto;position:relative;font-family:Fredoka,Rubik,sans-serif;font-weight:700;font-size:clamp(54px,14.5vw,160px);line-height:1.15;white-space:nowrap;animation:puff 2.6s ease-in-out infinite}
+h1 span{display:block;padding:0 .12em}
+h1 .b{color:#7d000d;-webkit-text-stroke:.16em #7d000d;paint-order:stroke fill;filter:drop-shadow(0 .07em 0 #3d0006) drop-shadow(0 0 .25em #ff1030)}
+h1 .m,h1 .f{position:absolute;inset:0}
+h1 .m{color:#fff;-webkit-text-stroke:.085em #fff;paint-order:stroke fill}
+h1 .f{background:linear-gradient(180deg,#ff9aa2 18%,#ff2a3c 45%,#d90018 70%,#ff4a58 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes puff{50%{transform:scale(1.045) rotate(-.6deg)}}
+</style>
+<header>
+<img src="logo.jpg" alt="הלוגו של its_oshri">
+<p class="nick">its_oshri</p>
+<h1 aria-label="אושרי למוד!"><span class="b" aria-hidden="true">אושרי למוד!</span><span class="m" aria-hidden="true">אושרי למוד!</span><span class="f" aria-hidden="true">אושרי למוד!</span></h1>
+</header>
+
+<style>
+main{max-width:1150px;margin:0 auto;padding:16px 16px 80px;display:grid;gap:32px;grid-template-columns:1.15fr 1fr;grid-template-areas:"story card" "story board";grid-template-rows:auto 1fr;align-items:start}
+.story{grid-area:story;display:flex;flex-direction:column;gap:28px}
+.block{background:rgba(20,0,4,.72);border:1px solid rgba(255,60,75,.45);border-radius:22px;padding:28px;box-shadow:0 0 30px rgba(255,0,30,.18);min-height:220px}
+.block h2{font-size:30px;font-weight:900;color:#ff5562;margin-bottom:14px}
+.ph{border:2px dashed rgba(255,255,255,.28);border-radius:14px;padding:18px;color:#f0c4c8;line-height:1.7}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{flex:1;min-width:120px;background:rgba(255,40,60,.14);border-radius:14px;padding:14px;text-align:center}
+.stats b{display:block;font-size:24px;font-weight:900}
+.txt{font-size:19px;line-height:1.7}ul.txt{padding-inline-start:20px}.final{text-align:center;min-height:0!important}.final h2{margin:0}
+.block{min-height:0!important}
+.video{display:block;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1080/1888;border-radius:14px;background:#000;border:2px solid #ff2b3d;box-shadow:0 0 24px rgba(255,16,48,.5)}
+@media (max-width:820px){
+main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"card card" "story board";grid-template-rows:none;gap:18px 10px;padding:12px 8px 60px}
+main .block{padding:14px 12px;border-radius:16px;min-height:0}
+main .block h2{font-size:20px}
+main .ph{padding:10px;font-size:13px}main .txt{font-size:14px}
+main .stats{gap:6px}main .stats div{min-width:80px;padding:8px 4px;font-size:12px}main .stats b{font-size:16px}
+main .board{align-self:start;border-width:6px;padding:8px}
+main .board h2{font-size:14px;padding:6px 2px}
+main .notes{grid-template-columns:minmax(0,1fr);gap:22px;height:calc(100% - 60px);align-content:space-between}
+main .note{font-size:12px}
+}
+</style>
+<main>
+<div class="story">
+<section class="block"><h2>מי זה אושרי?</h2><p class="txt">אושרי אדם בוגר מאוד, ובעבר הוא היה מוד מהיר מאוד.</p></section>
+<section class="block"><h2>כבר חלק מהקהילה</h2><div class="stats"><div>עוקב מאז<b>9.10.2025</b></div><div>סאב<b>7 חודשים</b></div></div></section>
+<section class="block"><h2>למה הוא מתאים להיות מוד?</h2><ul class="txt why"><li>כולם בצ'אט אוהבים אותו</li><li>הוא מהצופים הוותיקים באפליקציה של קיק</li><li>תמיד צפה רק במיכאל ואף פעם לא בגד</li></ul></section>
+<section class="block"><h2>תמיד שם</h2><p class="txt">הוא נמצא בלייב בכל שעה!</p></section>
+<section class="block"><h2>מוד מהיר</h2><p class="txt">הוא מוד מהיר מאוד ביחס לאחרים.</p></section>
+<section class="block"><h2>סבלנות</h2><p class="txt">הוא לא מוד חסר סבלנות, ביחס לאקזוטיק באטרס וטוסט טעים.</p></section>
+<section class="block"><h2>הסרטון</h2><video class="video" id="vid" src="video.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="auto" aria-label="אושרי למוד עכשיו!"></video></section>
+<section class="block final"><h2>מיכאל, תן לו הזדמנות!</h2></section>
+</div>
+
+<style>
+.cardzone{grid-area:card;text-align:center}
+.stage{perspective:1100px;height:500px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:2px dashed #ffd76a;border-radius:20px}
+.card{position:relative;width:300px;height:440px;transform-style:preserve-3d;will-change:transform}
+.face,.edge{position:absolute;inset:0;border-radius:20px}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:12px;background:linear-gradient(135deg,#7a5200,#ffe98a 18%,#c8930f 34%,#fff6c2 50%,#b07c06 66%,#ffdf6b 82%,#7a5200);transform:translateZ(7px)}
+.back{transform:rotateY(180deg) translateZ(7px)}
+.edge{background:#a9780c}
+.inner{height:100%;border-radius:12px;background:linear-gradient(170deg,#fff3bd,#e9bd45 45%,#c4901a);color:#3b2600;padding:12px;display:flex;flex-direction:column;gap:8px;border:2px solid #8a6108}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px;direction:ltr}
+.top small{background:#3b2600;color:#ffe27a;border-radius:20px;padding:3px 10px;font-size:13px}
+.art{height:180px;border:5px solid #9c6e0a;border-radius:8px;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 20px #000}
+.art img{width:164px;height:164px;object-fit:cover;border-radius:50%}
+.tags{display:flex;justify-content:center;gap:10px}
+.tags i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;background:#2b1a00;color:#ffe27a}
+.tags svg{width:22px;height:22px;fill:currentColor}
+.subline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;background:#2b1a00;color:#ffe27a;border-radius:12px;padding:5px}
+.subline img{width:38px;height:38px;object-fit:contain}
+.about strong{display:block;margin-top:4px;color:#7d000d}
+.about{flex:1;border:1px solid #8a6108;border-radius:8px;background:rgba(255,250,220,.6);padding:10px;font-size:14px;line-height:1.5;display:grid;place-items:center}
+.foot{font-size:11px;font-weight:600;display:flex;justify-content:space-between}
+.shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.5;background:linear-gradient(115deg,transparent 30%,#ff8ad8 42%,#8affff 50%,#fff58a 58%,transparent 70%);background-size:260% 260%;background-position:var(--s,50%) 50%}
+.backin{height:100%;border-radius:12px;border:3px solid #ffd76a;background:repeating-conic-gradient(from 0deg,#5a0009 0 10deg,#8d0414 10deg 20deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.backin img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #ffd76a}
+.backin b{font-family:Fredoka,Rubik,sans-serif;font-weight:400;font-size:44px;color:#ffe27a;text-shadow:0 4px 0 #3b0006}
+.flip{font:600 16px Rubik,sans-serif;color:#fff;background:#c4001a;border:0;border-radius:30px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #6b000e}
+.hint{font-size:13px;color:#f0c4c8;margin-top:10px}
+</style>
+<div class="cardzone">
+<div class="stage" id="stage" tabindex="0" aria-label="קלף תלת מימדי. גררו או השתמשו בחצים כדי לסובב">
+<div class="card" id="card">
+<div class="edge" style="transform:translateZ(-5px)"></div><div class="edge" style="transform:translateZ(-2px)"></div><div class="edge" style="transform:translateZ(1px)"></div><div class="edge" style="transform:translateZ(4px)"></div>
+<div class="face">
+<div class="inner">
+<div class="top"><span>its_oshri</span><small>LVL 51</small></div>
+<div class="art"><img src="logo.jpg" alt="" draggable="false"></div>
+<div class="subline"><img src="badge.png" alt="הבאדג' של אושרי" draggable="false"><b>כבר 7 חודשים סאב!</b></div>
+<div class="about"><p>צופה ותיק ואהוב, ויש לו 7 חודשים סאב!<br><strong>המוד הישן ירד לו רק בעקבות פרשיות לא מוצדקות.</strong></p></div>
+<div class="foot"><span>מהדורת זהב</span><span>אושרי למוד</span></div>
+</div>
+<div class="shine"></div>
+</div>
+<div class="face back"><div class="backin"><img src="logo.jpg" alt="" draggable="false"><b>למוד!</b></div><div class="shine"></div></div>
+</div>
+</div>
+<button class="flip" id="flip" type="button">הפוך את הקלף</button>
+<p class="hint">גוררים עם האצבע או העכבר כדי לסובב</p>
+</div>
+
+<style>
+.board{grid-area:board;border:10px solid #6e3b17;border-radius:16px;padding:20px;background:radial-gradient(#0000 40%,#0003 41%) 0 0/7px 7px,#b97f45;box-shadow:0 14px 40px #000a}
+.board h2{text-align:center;font-weight:900;font-size:26px;background:#fff6e0;color:#8d0414;border-radius:8px;padding:8px;margin-bottom:20px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.note{position:relative;background:#fffaf0;color:#7a6650;aspect-ratio:3/4;padding:10px;display:grid;place-items:center;text-align:center;font-weight:600;font-size:14px;box-shadow:0 6px 12px #0006;transform:rotate(-2.5deg)}
+.note:nth-child(even){transform:rotate(2.5deg)}
+.note::before{content:"";position:absolute;top:-8px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9aa0,#c4001a 60%,#6b000e);box-shadow:0 4px 5px #0007}
+.note img{width:100%;height:100%;object-fit:contain}
+.rec{grid-column:1/-1;aspect-ratio:auto;border:0;font:inherit;color:#2a1a10;cursor:zoom-in;width:100%;container-type:inline-size;padding:14px 6px 12px}
+.who{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:8px;font-size:clamp(11px,8cqw,18px)}
+.who img,.note .who img{width:clamp(34px,24cqw,64px);height:clamp(34px,24cqw,64px);border-radius:50%;object-fit:cover}
+.say{display:block;width:100%;font-weight:600;line-height:1.7;font-size:5.2cqw}
+.say span{display:block;white-space:nowrap}
+.long .say{font-size:clamp(11px,5.4cqw,17px)}.long .say span{white-space:normal}.who b{overflow-wrap:anywhere;text-align:center}
+#zoom{margin:auto;width:min(94vw,520px);border:0;border-radius:14px;padding:0;background:none;overflow:visible}
+#zoom::backdrop{background:rgba(0,0,0,.8)}
+#zoom .rec{max-height:85vh;overflow:auto;transform:none;cursor:zoom-out;display:block;text-align:center}
+</style>
+<section class="board">
+<h2>ממליצים על אושרי</h2>
+<div class="notes"><button class="note rec" type="button" aria-label="הגדלת ההמלצה של BETRO-TOAST"><span class="who"><img src="toast.jpg" alt=""><b dir="ltr">BETRO-TOAST</b></span><span class="say"><span>אושרי הגאוט ומזיין הרבה</span><span>אז צריך להביא לו מוד לעזור</span><span>להשמיד את היצר הרע בצאט #מודלאושרי</span></span></button><button class="note rec long" type="button" aria-label="הגדלת ההמלצה של Itamar73"><span class="who"><img src="itamar.jpg" alt=""><b dir="ltr">Itamar73</b></span><span class="say"><span>טוב</span><span>אושרי צריך להיות מוד כי הוא היה בלייב 24 שעות כל הלייב</span><span>צופה נאמן של מיכאל וחייב להיות מוד</span></span></button><button class="note rec long" type="button" aria-label="הגדלת ההמלצה של TOSTTAIM / IGZCLI"><span class="who"><img src="tost.jpg" alt=""><b dir="ltr">TOSTTAIM / IGZCLI</b></span><span class="say"><span>אני טוסט טעים, בתור מוד בכיר, מביע את המלצתי להבאת תפקיד מוד לאושרי מכמה סיבות:</span><span>1. כולם אוהבים אותו</span><span>2. הוא מוד מאוד מהיר</span><span>אני חושב שהוא יהיה מוד מצוין ויוכל לתת לסדר הצאט של מיכאל להיות הרבה יותר בריא #אושרי למוד</span></span></button></div>
+</section>
+</main>
+<dialog id="zoom" aria-label="המלצה"></dialog>
+
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const vid=document.getElementById('vid');vid.muted=true;vid.play().catch(()=>{});
+const zoom=document.getElementById('zoom');
+document.querySelectorAll('.board .rec').forEach(r=>r.onclick=()=>{zoom.replaceChildren(r.cloneNode(true));zoom.showModal()});zoom.onclick=()=>zoom.close();
+const intro=document.getElementById('intro'),flash=document.getElementById('flash');
+let gone=false;function enter(){if(gone)return;gone=true;flash.classList.add('go');setTimeout(()=>{intro.remove();vid.currentTime=0;vid.play().catch(()=>{})},240)}
+setTimeout(enter,3200);intro.onclick=enter;intro.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')enter()};
+/* lightning */
+const cv=document.getElementById('bolts'),g=cv.getContext('2d');
+let W,H;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const R=(a,b)=>a+Math.random()*(b-a);
+function path(a,b,disp){let p=[a,b];while(disp>3){const q=[p[0]];for(let i=1;i<p.length;i++){const s=p[i-1],e=p[i],dx=e[0]-s[0],dy=e[1]-s[1],l=Math.hypot(dx,dy)||1,o=R(-disp,disp);q.push([(s[0]+e[0])/2-dy/l*o,(s[1]+e[1])/2+dx/l*o],e)}p=q;disp*=.52}return p}
+function bolt(){const x=R(0,W),a=[x,-20],b=[x+R(-W*.35,W*.35),R(H*.55,H*1.05)],main=path(a,b,Math.min(120,H*.14)),br=[];
+for(let i=0;i<5;i++){const s=main[Math.floor(R(.1,.8)*main.length)];br.push(path(s,[s[0]+R(-170,170),s[1]+R(40,220)],40))}
+return{main,br,age:0,life:R(.5,1.1)}}
+function stroke(p,w,al,j){g.beginPath();p.forEach((q,i)=>{const x=q[0]+R(-j,j),y=q[1]+R(-j,j);i?g.lineTo(x,y):g.moveTo(x,y)});
+g.lineJoin='round';g.lineCap='round';
+[[w*9,'255,0,30',.09],[w*4,'255,20,45',.22],[w*1.8,'255,80,95',.7],[w*.7,'255,235,235',1]].forEach(([lw,c,o])=>{g.lineWidth=lw;g.strokeStyle=`rgba(${c},${o*al})`;g.stroke()})}
+const gems=Array.from({length:innerWidth<700?12:24},()=>({x:Math.random(),y:Math.random(),s:R(9,24),v:R(.012,.04),p:R(0,7)}));
+function poly(pts,fill){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fill;g.fill()}
+/* faceted pink crystal: tall point on top, short point below */
+function gem(x,y,s,rot,al){g.save();g.translate(x,y);g.rotate(rot);g.globalCompositeOperation='source-over';g.globalAlpha=al;
+const T=[0,-1.5*s],L=[-s,-.35*s],Rt=[s,-.35*s],B=[0,1.35*s],C=[0,.05*s],BL=[-.68*s,.55*s],BR=[.68*s,.55*s];
+g.shadowColor='#ff5cf0';g.shadowBlur=s;poly([T,Rt,BR,B,BL,L],'#c12bd0');g.shadowBlur=0;
+poly([T,L,C],'#ffc4fb');poly([T,C,Rt],'#f47fff');poly([L,BL,C],'#e154ee');poly([Rt,C,BR],'#a91fc0');poly([C,BL,B],'#8d18ab');poly([C,B,BR],'#6d0f8a');g.restore()}
+let bolts=[bolt(),bolt()],next=0,last=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+for(let i=0;i<3;i++){const x=W*(.5+.45*Math.sin(t*(.17+i*.07)+i*2)),y=H*(.25+.25*Math.cos(t*(.13+i*.05)+i)),r=Math.max(W,H)*.4,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(190,0,30,.16)');gr.addColorStop(1,'rgba(190,0,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+gems.forEach(m=>{if(!still){m.y-=m.v*dt;if(m.y<-.08){m.y=1.08;m.x=Math.random()}}gem(m.x*W+Math.sin(t*.8+m.p)*14,m.y*H,m.s,Math.sin(t*.6+m.p)*.25,.55+.25*Math.sin(t*1.7+m.p))});
+/* arcs that always writhe along the sides */
+[[.04,1],[.96,-1]].forEach(([fx,dir])=>{const pts=[];for(let i=0;i<=40;i++){const y=H*i/40;pts.push([W*fx+dir*(Math.sin(y*.013+t*2.3)*22+Math.sin(y*.041-t*5)*9),y])}stroke(pts,1.1,.45,3.5)});
+next-=dt;if(next<=0){bolts.push(bolt());next=R(.45,1.1)}
+bolts=bolts.filter(b=>(b.age+=dt)<b.life);
+bolts.forEach(b=>{const k=b.age/b.life,al=Math.min(1,b.age*9)*(1-k*k)*(.85+Math.random()*.15);stroke(b.main,2,al,1.6);b.br.forEach(p=>stroke(p,.9,al*.75,1.6))});
+if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* 3D card */
+const card=document.getElementById('card'),stage=document.getElementById('stage');
+let ry=-18,rx=4,vy=0,drag=false,px=0,py=0,idle=0,target=null;
+function fit(){stage.style.zoom=Math.min(1,(stage.parentElement.clientWidth)/340)}fit();addEventListener('resize',fit);
+stage.addEventListener('pointerdown',e=>{drag=true;target=null;px=e.clientX;py=e.clientY;vy=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-px)*.6;ry+=vy;rx=Math.max(-30,Math.min(30,rx-(e.clientY-py)*.3));px=e.clientX;py=e.clientY});
+const up=()=>{drag=false;idle=0};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function turn(d){target=Math.round((target??ry)/180)*180+d;vy=0;idle=0}
+document.getElementById('flip').onclick=()=>turn(180);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ry-=20;target=null;idle=0}if(e.key==='ArrowRight'){ry+=20;target=null;idle=0}});
+function spin(){if(!drag){idle++;if(target!==null){ry+=(target-ry)*.1;if(Math.abs(target-ry)<.3){ry=target;target=null}}else{ry+=vy;vy*=.94;if(idle>90&&!still)ry+=Math.cos(idle/60)*.25;rx+=(4-rx)*.04}}
+card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+card.style.setProperty('--s',(((ry*1.4+rx*3)%200+200)%200-50)+'%');
+requestAnimationFrame(spin)}
+spin();
+</script>
+</body>
+</html>
