@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הקלף של אושרי</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;900&display=swap">
+<style>
+@font-face{font-family:Fredoka;font-weight:400 900;src:url(fredoka-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Fredoka;font-weight:400 900;src:url(fredoka-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Rubik,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#6b0610 0%,#2a0207 45%,#0d0002 100%) fixed #1a0104;min-height:100vh;overflow-x:hidden}
+#bolts{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,header{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bolts" aria-hidden="true"></canvas>
+<style>
+body{min-height:100svh;display:grid;place-items:center;padding:16px}
+.cardzone{position:relative;z-index:1;width:min(100%,420px)}
+</style>
+<style>
+.cardzone{grid-area:card;text-align:center}
+.stage{perspective:1100px;height:500px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{outline:2px dashed #ffd76a;border-radius:20px}
+.card{position:relative;width:300px;height:440px;transform-style:preserve-3d;will-change:transform}
+.face,.edge{position:absolute;inset:0;border-radius:20px}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:12px;background:linear-gradient(135deg,#7a5200,#ffe98a 18%,#c8930f 34%,#fff6c2 50%,#b07c06 66%,#ffdf6b 82%,#7a5200);transform:translateZ(7px)}
+.back{transform:rotateY(180deg) translateZ(7px)}
+.edge{background:#a9780c}
+.inner{height:100%;border-radius:12px;background:linear-gradient(170deg,#fff3bd,#e9bd45 45%,#c4901a);color:#3b2600;padding:12px;display:flex;flex-direction:column;gap:8px;border:2px solid #8a6108}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px;direction:ltr}
+.top small{background:#3b2600;color:#ffe27a;border-radius:20px;padding:3px 10px;font-size:13px}
+.art{height:180px;border:5px solid #9c6e0a;border-radius:8px;background:#000;display:grid;place-items:center;box-shadow:inset 0 0 20px #000}
+.art img{width:164px;height:164px;object-fit:cover;border-radius:50%}
+.tags{display:flex;justify-content:center;gap:10px}
+.tags i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;background:#2b1a00;color:#ffe27a}
+.tags svg{width:22px;height:22px;fill:currentColor}
+.subline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;background:#2b1a00;color:#ffe27a;border-radius:12px;padding:5px}
+.subline img{width:38px;height:38px;object-fit:contain}
+.about strong{display:block;margin-top:4px;color:#7d000d}
+.about{flex:1;border:1px solid #8a6108;border-radius:8px;background:rgba(255,250,220,.6);padding:10px;font-size:14px;line-height:1.5;display:grid;place-items:center}
+.foot{font-size:11px;font-weight:600;display:flex;justify-content:space-between}
+.shine{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.5;background:linear-gradient(115deg,transparent 30%,#ff8ad8 42%,#8affff 50%,#fff58a 58%,transparent 70%);background-size:260% 260%;background-position:var(--s,50%) 50%}
+.backin{height:100%;border-radius:12px;border:3px solid #ffd76a;background:repeating-conic-gradient(from 0deg,#5a0009 0 10deg,#8d0414 10deg 20deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.backin img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #ffd76a}
+.backin b{font-family:Fredoka,Rubik,sans-serif;font-weight:400;font-size:44px;color:#ffe27a;text-shadow:0 4px 0 #3b0006}
+.flip{font:600 16px Rubik,sans-serif;color:#fff;background:#c4001a;border:0;border-radius:30px;padding:12px 26px;cursor:pointer;box-shadow:0 4px 0 #6b000e}
+.hint{font-size:13px;color:#f0c4c8;margin-top:10px}
+</style>
+<div class="cardzone">
+<div class="stage" id="stage" tabindex="0" aria-label="קלף תלת מימדי. גררו או השתמשו בחצים כדי לסובב">
+<div class="card" id="card">
+<div class="edge" style="transform:translateZ(-5px)"></div><div class="edge" style="transform:translateZ(-2px)"></div><div class="edge" style="transform:translateZ(1px)"></div><div class="edge" style="transform:translateZ(4px)"></div>
+<div class="face">
+<div class="inner">
+<div class="top"><span>its_oshri</span><small>LVL 51</small></div>
+<div class="art"><img src="logo.jpg" alt="" draggable="false"></div>
+<div class="subline"><img src="badge.png" alt="הבאדג' של אושרי" draggable="false"><b>כבר 7 חודשים סאב!</b></div>
+<div class="about"><p>צופה ותיק ואהוב, ויש לו 7 חודשים סאב!<br><strong>המוד הישן ירד לו רק בעקבות פרשיות לא מוצדקות.</strong></p></div>
+<div class="foot"><span>מהדורת זהב</span><span>אושרי למוד</span></div>
+</div>
+<div class="shine"></div>
+</div>
+<div class="face back"><div class="backin"><img src="logo.jpg" alt="" draggable="false"><b>למוד!</b></div><div class="shine"></div></div>
+</div>
+</div>
+<button class="flip" id="flip" type="button">הפוך את הקלף</button>
+<p class="hint">גוררים עם האצבע או העכבר כדי לסובב</p>
+</div>
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* lightning */
+const cv=document.getElementById('bolts'),g=cv.getContext('2d');
+let W,H;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+const R=(a,b)=>a+Math.random()*(b-a);
+function path(a,b,disp){let p=[a,b];while(disp>3){const q=[p[0]];for(let i=1;i<p.length;i++){const s=p[i-1],e=p[i],dx=e[0]-s[0],dy=e[1]-s[1],l=Math.hypot(dx,dy)||1,o=R(-disp,disp);q.push([(s[0]+e[0])/2-dy/l*o,(s[1]+e[1])/2+dx/l*o],e)}p=q;disp*=.52}return p}
+function bolt(){const x=R(0,W),a=[x,-20],b=[x+R(-W*.35,W*.35),R(H*.55,H*1.05)],main=path(a,b,Math.min(120,H*.14)),br=[];
+for(let i=0;i<5;i++){const s=main[Math.floor(R(.1,.8)*main.length)];br.push(path(s,[s[0]+R(-170,170),s[1]+R(40,220)],40))}
+return{main,br,age:0,life:R(.5,1.1)}}
+function stroke(p,w,al,j){g.beginPath();p.forEach((q,i)=>{const x=q[0]+R(-j,j),y=q[1]+R(-j,j);i?g.lineTo(x,y):g.moveTo(x,y)});
+g.lineJoin='round';g.lineCap='round';
+[[w*9,'255,0,30',.09],[w*4,'255,20,45',.22],[w*1.8,'255,80,95',.7],[w*.7,'255,235,235',1]].forEach(([lw,c,o])=>{g.lineWidth=lw;g.strokeStyle=`rgba(${c},${o*al})`;g.stroke()})}
+const gems=Array.from({length:innerWidth<700?12:24},()=>({x:Math.random(),y:Math.random(),s:R(9,24),v:R(.012,.04),p:R(0,7)}));
+function poly(pts,fill){g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=fill;g.fill()}
+/* faceted pink crystal: tall point on top, short point below */
+function gem(x,y,s,rot,al){g.save();g.translate(x,y);g.rotate(rot);g.globalCompositeOperation='source-over';g.globalAlpha=al;
+const T=[0,-1.5*s],L=[-s,-.35*s],Rt=[s,-.35*s],B=[0,1.35*s],C=[0,.05*s],BL=[-.68*s,.55*s],BR=[.68*s,.55*s];
+g.shadowColor='#ff5cf0';g.shadowBlur=s;poly([T,Rt,BR,B,BL,L],'#c12bd0');g.shadowBlur=0;
+poly([T,L,C],'#ffc4fb');poly([T,C,Rt],'#f47fff');poly([L,BL,C],'#e154ee');poly([Rt,C,BR],'#a91fc0');poly([C,BL,B],'#8d18ab');poly([C,B,BR],'#6d0f8a');g.restore()}
+let bolts=[bolt(),bolt()],next=0,last=performance.now(),t=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+for(let i=0;i<3;i++){const x=W*(.5+.45*Math.sin(t*(.17+i*.07)+i*2)),y=H*(.25+.25*Math.cos(t*(.13+i*.05)+i)),r=Math.max(W,H)*.4,gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(190,0,30,.16)');gr.addColorStop(1,'rgba(190,0,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,H)}
+gems.forEach(m=>{if(!still){m.y-=m.v*dt;if(m.y<-.08){m.y=1.08;m.x=Math.random()}}gem(m.x*W+Math.sin(t*.8+m.p)*14,m.y*H,m.s,Math.sin(t*.6+m.p)*.25,.55+.25*Math.sin(t*1.7+m.p))});
+/* arcs that always writhe along the sides */
+[[.04,1],[.96,-1]].forEach(([fx,dir])=>{const pts=[];for(let i=0;i<=40;i++){const y=H*i/40;pts.push([W*fx+dir*(Math.sin(y*.013+t*2.3)*22+Math.sin(y*.041-t*5)*9),y])}stroke(pts,1.1,.45,3.5)});
+next-=dt;if(next<=0){bolts.push(bolt());next=R(.45,1.1)}
+bolts=bolts.filter(b=>(b.age+=dt)<b.life);
+bolts.forEach(b=>{const k=b.age/b.life,al=Math.min(1,b.age*9)*(1-k*k)*(.85+Math.random()*.15);stroke(b.main,2,al,1.6);b.br.forEach(p=>stroke(p,.9,al*.75,1.6))});
+if(!still)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+/* 3D card */
+const card=document.getElementById('card'),stage=document.getElementById('stage');
+let ry=-18,rx=4,vy=0,drag=false,px=0,py=0,idle=0,target=null;
+function fit(){stage.style.zoom=Math.min(1,(stage.parentElement.clientWidth)/340)}fit();addEventListener('resize',fit);
+stage.addEventListener('pointerdown',e=>{drag=true;target=null;px=e.clientX;py=e.clientY;vy=0;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-px)*.6;ry+=vy;rx=Math.max(-30,Math.min(30,rx-(e.clientY-py)*.3));px=e.clientX;py=e.clientY});
+const up=()=>{drag=false;idle=0};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function turn(d){target=Math.round((target??ry)/180)*180+d;vy=0;idle=0}
+document.getElementById('flip').onclick=()=>turn(180);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ry-=20;target=null;idle=0}if(e.key==='ArrowRight'){ry+=20;target=null;idle=0}});
+function spin(){if(!drag){idle++;if(target!==null){ry+=(target-ry)*.1;if(Math.abs(target-ry)<.3){ry=target;target=null}}else{ry+=vy;vy*=.94;if(idle>90&&!still)ry+=Math.cos(idle/60)*.25;rx+=(4-rx)*.04}}
+card.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+card.style.setProperty('--s',(((ry*1.4+rx*3)%200+200)%200-50)+'%');
+requestAnimationFrame(spin)}
+spin();
+</script>
+</body>
+</html>
